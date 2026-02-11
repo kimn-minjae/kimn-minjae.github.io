@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>윤휘상 | Yoon Hwi Sang</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-bg: #0a0a0a;
+            --color-surface: #1a1a1a;
+            --color-text: #e8e8e8;
+            --color-text-dim: #888888;
+            --color-accent: #00ff88;
+            --color-accent-dim: #00cc6d;
+            --color-border: #2a2a2a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 배경 그리드 효과 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 136, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 헤더 */
+        header {
+            padding: 4rem 0 2rem;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: flex-start;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .name-section {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .name-ko {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            line-height: 1;
+            background: linear-gradient(135deg, var(--color-accent) 0%, #00ffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .name-en {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 700;
+            color: var(--color-text-dim);
+            font-style: italic;
+            letter-spacing: 0.05em;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .info-card {
+            background: var(--color-surface);
+            padding: 1.5rem;
+            border: 1px solid var(--color-border);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            background: var(--color-accent);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .info-card:hover {
+            border-color: var(--color-accent);
+            transform: translateX(5px);
+        }
+
+        .info-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .info-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-accent);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .info-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--color-text);
+        }
+
+        /* 메인 섹션 */
+        main {
+            padding: 4rem 0;
+        }
+
+        .intro-section {
+            margin-bottom: 4rem;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .intro-text {
+            font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+            line-height: 1.8;
+            color: var(--color-text);
+            font-weight: 300;
+            max-width: 800px;
+        }
+
+        .intro-text strong {
+            color: var(--color-accent);
+            font-weight: 700;
+        }
+
+        /* 특징 카드 */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .feature-card {
+            background: var(--color-surface);
+            padding: 2.5rem;
+            border: 1px solid var(--color-border);
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .feature-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--color-accent) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-accent);
+            box-shadow: 0 20px 40px rgba(0, 255, 136, 0.1);
+        }
+
+        .feature-card:hover::after {
+            opacity: 0.05;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--color-text);
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature-desc {
+            color: var(--color-text-dim);
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 푸터 */
+        footer {
+            padding: 4rem 0 2rem;
+            border-top: 1px solid var(--color-border);
+            text-align: center;
+            animation: fadeIn 1s ease-out 0.8s both;
+        }
+
+        .footer-text {
+            color: var(--color-text-dim);
+            font-size: 0.9rem;
+        }
+
+        .footer-accent {
+            color: var(--color-accent);
+            font-weight: 700;
+        }
+
+        /* 애니메이션 */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* 반응형 */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-card {
+                padding: 2rem;
+            }
+        }
+
+        /* 스크롤 바 스타일 */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--color-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-accent);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--color-accent-dim);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="name-section">
+                    <h1 class="name-ko">윤휘상</h1>
+                    <p class="name-en">Yoon Hwi Sang</p>
+                </div>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-label">Age</div>
+                    <div class="info-value">21</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">Location</div>
+                    <div class="info-value">Seoul, Korea</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">Status</div>
+                    <div class="info-value">Active</div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="intro-section">
+                <p class="intro-text">
+                    안녕하세요, <strong>서울</strong>에서 활동하는 <strong>21살</strong> 윤휘상입니다. 
+                    새로운 것을 배우고 경험하며 성장하는 것을 즐기는 청년입니다.
+                </p>
+            </section>
+
+            <div class="features">
+                <div class="feature-card">
+                    <span class="feature-icon">🌃</span>
+                    <h3 class="feature-title">Seoul Based</h3>
+                    <p class="feature-desc">
+                        역동적인 도시 서울에서 다양한 경험과 기회를 만들어가고 있습니다.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🚀</span>
+                    <h3 class="feature-title">Young & Ambitious</h3>
+                    <p class="feature-desc">
+                        21살의 패기와 열정으로 새로운 도전을 두려워하지 않습니다.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">✨</span>
+                    <h3 class="feature-title">Always Growing</h3>
+                    <p class="feature-desc">
+                        끊임없이 배우고 발전하며 더 나은 내일을 만들어갑니다.
+                    </p>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p class="footer-text">
+                Made with <span class="footer-accent">passion</span> by Yoon Hwi Sang
+            </p>
+            <p class="footer-text" style="margin-top: 0.5rem; font-size: 0.8rem;">
+                © 2026 All rights reserved
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
